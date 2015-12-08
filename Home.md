@@ -9,9 +9,9 @@
  ここでは、公式とは違った形式の互換プログラムを提供するものとする。
 
 
-### Difference from MDN Official library
+### 公式ライブラリとの相違(Difference from MDN Official library)
     "keyValue":"" -> "#text":""
 
 
 
-MDN [JXON](https://developer.mozilla.org/en-US/docs/JXON)
+MDN en-US [JXON](https://developer.mozilla.org/en-US/docs/JXON)
