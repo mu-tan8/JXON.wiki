@@ -4,7 +4,7 @@
 
  プログラムの一般総称である。
 
- 主に、Mozilla Developer Networkを中心にライブラリが創られているが、
+ 主に、Mozilla Developer Network(以下MDN)を中心にライブラリが創られているが、
 
  ここでは、公式とは違った形式の互換プログラムを提供するものとする。
 
@@ -13,3 +13,5 @@
     "keyValue":"" -> "#text":""
 
 
+
+MDN ![JXON](https://developer.mozilla.org/en-US/docs/JXON)
