@@ -59,7 +59,15 @@
 
      引数にオブジェクトが無ければ空のJXONオブジェクトを返す
 
-     (JXONObject型 JXONObject) = **new JXON(_object_)**;
+     _JXONObject_ = **new JXON(_object_)**;
+
+        * **(Object型) object**
+
+          JXON記法で書かれたオブジェクトリテラル。省略可。
+
+        * **(JXONObject型) JXONObject**
+
+          JXONオブジェクト。引数がなければ空のJXONオブジェクト。
 
    * **build()**メソッド
 
@@ -67,7 +75,15 @@
 
      ※このメソッドはJXONオブジェクトの内容を置換する
 
-     (JXONObject型 JXONTree) = **_JXONObject_.build(_doc_);**
+     _JXONObject_ = **_JXONObject_.build(_doc_);**
+
+        * **(documentObject型) doc**
+
+          JXONオブジェクトに変換するドキュメントオブジェクト。
+
+        * **(JXONObject型) JXONObject**
+
+          変換されたJXONオブジェクト。
 
    * **empty()**メソッド
 
@@ -75,7 +91,7 @@
 
      ※このメソッドはJXONオブジェクトの内容を変更する
 
-     (void型) **_JXONObject_.empty();**
+     **(void型)** **_JXONObject_.empty();**
 
    * **toDOM()**メソッド
 
@@ -89,7 +105,21 @@
 
      documentオブジェクトでノードが生成される。
 
-     (NodeObject型 Nodes) = **_JXONObject_.toDOM(_oDoc_);**
+     _DOMObjects_ = **_JXONObject_.toDOM(_oDoc_);**
+
+       * **(documentObject型) oDoc**
+
+         ノードを生成するドキュメントオブジェクト。省略可。
+
+       * **(DOMNodeObject型 || DOMNodeListObject型) DOMObjects**
+
+         変換されたDOMノードオブジェクト。
+
+         生成されたノードが複数であればノードリスト配列オブジェクト、
+
+         単体の要素ノードであれば単一の要素ノードオブジェクトである。
+
+         引数が省略された場合はdocumentオブジェクトで生成されたものとなる。
 
    * **toDOMString()**メソッド
 
@@ -97,13 +127,27 @@
 
      内部ではtoDOM()メソッドがそのまま呼び出されている。
 
-     (String型 HTMLStrings) = **_JXONObject_.toDOMString(_oDoc_);**
+     _HTMLStrings_ = **_JXONObject_.toDOMString(_oDoc_);**
+
+       * **(documentObject型) oDoc**
+
+         toDOM()メソッドの引数に同じ。省略可。
+
+       * **(String型) HTMLStrings**
+
+         変換されたノードオブジェクトのHTML文字列。
+
+         HTML文字列に変換できなければundefinedとなる。
 
    * **toString()**メソッド
 
      JXONオブジェクトを文字列値に変換したものを返す
 
-     (String型 ObjectValue) = **_JXONObject_.toString();**
+     _ObjectValue_ = **_JXONObject_.toString();**
+
+       * **(String型) ObjectValue**
+
+         オブジェクトの文字列値。
 
    * **toJSON()**メソッド　**（JSON非対応環境のみ）**
 
@@ -113,7 +157,11 @@
 
      エラーとなる
 
-     (String型 JSON) = **_JXONObject_.toJSON();**
+     _JSONString_ = **_JXONObject_.toJSON();**
+
+      * **(String型) JSONString**
+
+        JSON形式の文字列。
 
  * **JXONTree**クラス
 
@@ -131,7 +179,10 @@
 
      明示的に呼びだす必要はない
 
-     (JXONObject JXONTreeObject) = **new JXONTree(_object_);**
+     _JXONTreeObject_ = **new JXONTree(_object_);**
 
+       * **(JXONObject型) JXONTreeObject**
+
+         
 
 MDN en-US [JXON](https://developer.mozilla.org/en-US/docs/JXON)
