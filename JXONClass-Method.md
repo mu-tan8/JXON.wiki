@@ -1,4 +1,6 @@
-# JXONクラスとJXONTreeクラス、メソッド
+#JXON.jsのクラスとメソッド
+
+### JXONクラスとJXONTreeクラス、メソッド
 
  * **JXON**クラス
 
