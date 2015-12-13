@@ -17,9 +17,9 @@
 
 ### JXONオブジェクトの記法(JXON Object Notation)
 
+   [JXONObject Notation](https://github.com/mu-tan8/JXON/wiki/JXONObject-Notation)
 
-
-### JXON.jsのクラスとメソッド
+### JXON.jsのクラスとメソッド(JXON.js Class & Method)
 
    [JXON.js Class & Method](https://github.com/mu-tan8/JXON/wiki/JXONClass-Method)
 
