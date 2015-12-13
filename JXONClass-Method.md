@@ -1,8 +1,6 @@
 #JXON.jsのクラスとメソッド
 
-### JXONクラスとJXONTreeクラス、メソッド
-
- * **JXON**クラス
+### **JXON**クラス
 
    JXONオブジェクト。子クラスとしてJXONTreeクラスが存在する。
 
@@ -122,7 +120,7 @@
 
         JSON形式の文字列。
 
- * **JXONTree**クラス
+### **JXONTree**クラス
 
    JXONオブジェクトの子クラスである。JXON記法で書かれたオブジェクトを
 
@@ -136,10 +134,137 @@
 
      親クラスのJXONコンストラクタによって自動的に生成されるものであり
 
-     明示的に呼びだす必要はない
+     通常は明示的に呼びだす必要はない
 
      _JXONTreeObject_ = **new JXONTree(_object_);**
 
+        * **(Object型) object**
+
+          JXON記法で書かれたオブジェクトリテラル。省略可。
+
        * **(JXONObject型) JXONTreeObject**
 
-         
+         JXONTreeオブジェクト。
+
+   * **_Element_**プロパティ
+
+     JXONObjectから該当するElementキー以下のJXONTreeオブジェクトを取得する。
+
+     また、このプロパティは新しいJXONTreeオブジェクトによって内容を上書きすることができる。
+
+     _JXONTree_ = **_JXONObject_._JXONTreeObjectElementKeyNameLiteral_**;
+
+       * **(JXONObject型) _JXONTreeObjectElementKeyNameLiteral_**
+
+         取得するJXONTreeオブジェクトの要素名。プロパティ記述子によってさらに
+
+         下の階層のプロパティを指定することもできる。
+
+       * (様々な型) **JXONTree**
+
+         JXONTreeオブジェクトのプロパティ値。
+
+     **_JXONObject_._JXONTreeObjectElementKeyNameLiteral_** = _JXONTreeObject_;
+
+       * **(JXONObject型) JXONTreeObject**
+
+         新しいJXONTreeオブジェクト。通常はJXONTreeコンストラクタで
+         生成したものを入れる。
+
+       * **(JXONObject型) JXONTreeObjectElementKeyNameLiteral**
+
+         上書きする位置のJXONTreeオブジェクト。中身が置き換わる。
+
+   * **_@Attribute_**プロパティ
+
+     _AttributeValue_ = **_JXONObject_._JXONTreeObjectElementKeyNameLiteral['@_AttributeKeyName_']_**;
+
+       * **(JXONObject型) JXONTreeObjectElementKeyNameLiteral['@AttributeKeyName']**
+
+         取得するJXONTreeオブジェクトの要素にある属性名。
+
+       * (様々な型) **AttributeValue**
+
+         要素の属性値。
+
+   * **#Text**プロパティ
+
+     _TextValue_ = **_JXONObject_._JXONTreeObjectElementKeyNameLiteral[_'#Text'_]_**;
+
+       * **(JXONObject型) JXONTreeObjectElementKeyNameLiteral['#Text']**
+
+         取得するJXONTreeオブジェクトの要素。
+
+       * (様々な型) **AttributeValue**
+
+         要素のテキスト値。
+
+   * **empty()**メソッド
+
+     現在位置のJXONTreeオブジェクトから子を削除する
+
+     ※このメソッドはJXONオブジェクトの内容を変更する
+
+     **(void型)** **_JXONTreeObject_.empty();**
+
+   * **toDOM()**メソッド
+
+     現在位置のJXONTreeオブジェクトからノードオブジェクトに変換したものを返す
+
+     _DOMObjects_ = **_JXONTreeObject_.toDOM(_oDoc_);**
+
+       * **(documentObject型) oDoc**
+
+         ノードを生成するドキュメントオブジェクト。省略可。
+
+       * **(DOMNodeObject型 || DOMNodeListObject型) DOMObjects**
+
+         変換されたDOMノードオブジェクト。
+
+         生成されたノードが複数であればノードリスト配列オブジェクト、
+
+         単体の要素ノードであれば単一の要素ノードオブジェクトである。
+
+         引数が省略された場合はdocumentオブジェクトで生成されたものとなる。
+
+   * **toDOMString()**メソッド
+
+     現在位置のJXONTreeオブジェクトからHTML文字列に変換したものを返す
+
+     内部ではtoDOM()メソッドがそのまま呼び出されている。
+
+     _HTMLStrings_ = **_JXONTreeObject_.toDOMString(_oDoc_);**
+
+       * **(documentObject型) oDoc**
+
+         toDOM()メソッドの引数に同じ。省略可。
+
+       * **(String型) HTMLStrings**
+
+         変換されたノードオブジェクトのHTML文字列。
+
+         HTML文字列に変換できなければundefinedとなる。
+
+   * **toString()**メソッド
+
+     現在位置のJXONTreeオブジェクトを文字列値に変換したものを返す
+
+     _ObjectValue_ = **_JXONTreeObject_.toString();**
+
+       * **(String型) ObjectValue**
+
+         オブジェクトの文字列値。
+
+   * **toJSON()**メソッド　**（JSON非対応環境のみ）**
+
+     現在位置のJXONTreeオブジェクトをJSON文字列に変換したものを返す
+
+     JSON対応環境ではこのメソッドは定義されていないため
+
+     エラーとなる
+
+     _JSONString_ = **_JXONTreeObject_.toJSON();**
+
+      * **(String型) JSONString**
+
+        JSON形式の文字列。
