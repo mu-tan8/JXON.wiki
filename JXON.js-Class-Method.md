@@ -4,51 +4,55 @@
 
 * JXON クラス
 
-  * new JXON(object) コンストラクタ
+  * new JXON(object) コンストラクタ //objectからJXONObjectを生成する
 
-  * build(doc) メソッド
+  * build(doc) メソッド //docドキュメントオブジェクトからJXONObjectを生成する
 
-  * empty() メソッド
+  * empty() メソッド //JXONObjectを空にする
 
-  * toDOM(oDoc) メソッド
+  * toDOM(oDoc) メソッド //JXONObjectからDOMNodeObjectを返す
 
-  * toDOMString(oDoc) メソッド
+  * toDOMString(oDoc) メソッド //JXONObjectからHTML文字列を返す
 
-  * toJSON() メソッド**（JSON非対応環境のみ）**
+  * toString() メソッド //オブジェクトの文字列を返す
+
+  * toJSON() メソッド**（JSON非対応環境のみ）** //JSON文字列を返す
 
 * JXONTreeクラス
 
-  * new JXONTree(object) コンストラクタ
+  * new JXONTree(object) コンストラクタ //objectからJXONTreeObjectを生成する
 
-  * _Element_ プロパティ
+  * _Element_ プロパティ //JXONTreeObjectの要素キーの値を取得・代入する
 
-  * @_Attribute_ プロパティ
+  * @_Attribute_ プロパティ //JXONTreeObjectの属性値を取得・代入する
 
-  * #Text プロパティ
+  * \#Text プロパティ //JXONTreeObjectのテキスト値を取得・代入する
 
-  * empty() メソッド
+  * empty() メソッド //現在位置の中のJXONTreeObjectを空にする
 
-  * toDOM(oDoc) メソッド
+  * toDOM(oDoc) メソッド //現在位置のJXONTreeObjectからDOMNodeを返す
 
-  * toDOMString(oDoc) メソッド
+  * toDOMString(oDoc) メソッド //現在位置のJXONTreeObjectからHTML文字列を返す
 
-  * toJSON() メソッド**（JSON非対応環境のみ）**
+  * toString() メソッド //オブジェクトの文字列を返す
 
-### **JXON**Class
+  * toJSON() メソッド**（JSON非対応環境のみ）** //JSON文字列を返す
 
-   JXONオブジェクト。子クラスとしてJXONTreeクラスが存在する。
+### **JXON** Class
+
+   JXONオブジェクト。子クラスとしてJXONTree Classが存在する。
 
    以下のメソッドを使用するためには、まずこのクラスのコンストラクタで
 
-   JXONオブジェクトを生成する必要がある。
+   JXONObjectを生成する必要がある。
 
-   * **JXON**Constructor
+   * **JXON** Constructor
 
-     オブジェクトから検証されたJXONオブジェクトを生成する
+     Objectから検証されたJXONObjectを生成する
 
      妥当でないオブジェクトを引数にいれるとエラーとなる
 
-     引数にオブジェクトが無ければ空のJXONオブジェクトを返す
+     引数にObjectが無ければ空のJXONObjectを返す
 
      _JXONObject_ = **new JXON(_object_);**
 
@@ -62,9 +66,11 @@
 
    * **build()** Method
 
-     ドキュメントオブジェクトからJXONオブジェクトを生成する
+     ドキュメントオブジェクトからJXONObjectを生成する
 
-     ※このメソッドはJXONオブジェクトの内容を置換する
+     JXONObjectがすでにあるならば、削除されてから新しく生成される。
+
+     ※このメソッドはJXONObjectの内容を置換する
 
      _JXONObject_ = **_JXONObject_.build(_doc_);**
 
@@ -78,17 +84,17 @@
 
    * **empty()** Method
 
-     JXONオブジェクトから子のJXONTreeオブジェクトを削除する
+     JXONObjectから子のJXONTreeObjectを削除する
 
-     ※このメソッドはJXONオブジェクトの内容を変更する
+     ※このメソッドはJXONObjectの内容を変更する
 
      **(void型)** **_JXONObject_.empty();**
 
    * **toDOM()** Method
 
-     JXONオブジェクトからノードオブジェクトに変換したものを返す
+     JXONオブジェクトからDOMNodeObjectに変換したものを返す
 
-     JXONオブジェクトがノード断片に相当するものであればノードリストが返される
+     JXONオブジェクトがノード断片に相当するものであればNodeListObjectが返される
 
      引数にドキュメントオブジェクトを入れるとそのドキュメントオブジェクトによって
 
@@ -156,15 +162,15 @@
 
 ### **JXONTree** Class
 
-   JXONオブジェクトの子クラスである。JXON記法で書かれたオブジェクトを
+   JXONObjectの子クラスである。JXON記法で書かれたオブジェクトを
 
-   JXONコンストラクタで初期化するとそのままJXONTreeオブジェクトとなり、
+   JXONコンストラクタで初期化するとそのままJXONTreeObjectとなり、
 
    JavaScriptからはプロパティとして参照やメソッドを呼ぶことができる。
 
    * **JXONTree** Constructor
 
-     オブジェクトからJXONTreeオブジェクトを生成する
+     オブジェクトからJXONTreeObjectを生成する
 
      親クラスのJXONコンストラクタによって自動的に生成されるものであり
 
@@ -182,9 +188,9 @@
 
    * **_Element_** Property
 
-     JXONObjectから該当するElementキー以下のJXONTreeオブジェクトを取得する。
+     JXONObjectから該当するElementキー以下のJXONTreeObjectを取得する。
 
-     また、このプロパティは新しいJXONTreeオブジェクトによって内容を上書きすることができる。
+     また、このプロパティは新しいJXONTreeObjectによって内容を上書きすることができる。
 
      _JXONTree_ = **_JXONObject_._JXONTreeObjectElementKeyNameLiteral_;**
 
@@ -235,15 +241,15 @@
 
    * **empty()** Method
 
-     現在位置のJXONTreeオブジェクトから子を削除する
+     カレントJXONTreeObjectから子を削除する
 
-     ※このメソッドはJXONオブジェクトの内容を変更する
+     ※このメソッドはJXONObjectの内容を変更する
 
      **(void型)** **_JXONTreeObject_.empty();**
 
    * **toDOM()** Method
 
-     現在位置のJXONTreeオブジェクトからノードオブジェクトに変換したものを返す
+     カレントJXONTreeObjectからDOMNodeObjectに変換したものを返す
 
      _DOMObjects_ = **_JXONTreeObject_.toDOM(_oDoc_);**
 
@@ -263,7 +269,7 @@
 
    * **toDOMString()** Method
 
-     現在位置のJXONTreeオブジェクトからHTML文字列に変換したものを返す
+     カレントJXONTreeObjectからHTML文字列に変換したものを返す
 
      内部ではtoDOM()メソッドがそのまま呼び出されている。
 
@@ -281,7 +287,7 @@
 
    * **toString()** Method
 
-     現在位置のJXONTreeオブジェクトを文字列値に変換したものを返す
+     カレントJXONTreeObjectを文字列値に変換したものを返す
 
      _ObjectValue_ = **_JXONTreeObject_.toString();**
 
@@ -291,7 +297,7 @@
 
    * **toJSON()** Method　**（JSON非対応環境のみ）**
 
-     現在位置のJXONTreeオブジェクトをJSON文字列に変換したものを返す
+     カレントJXONTreeObject内をJSON文字列に変換したものを返す
 
      JSON対応環境ではこのメソッドは定義されていないため
 
