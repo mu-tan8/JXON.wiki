@@ -18,11 +18,11 @@
 
      _JXONObject_ = **new JXON(_object_)**;
 
-        * **(Object型) object**
+     * **(Object型) object**
 
           JXON記法で書かれたオブジェクトリテラル。省略可。
 
-        * **(JXONObject型) JXONObject**
+     * **(JXONObject型) JXONObject**
 
           JXONオブジェクト。引数がなければ空のJXONオブジェクト。
 
@@ -34,11 +34,11 @@
 
      _JXONObject_ = **_JXONObject_.build(_doc_);**
 
-        * **(documentObject型) doc**
+     * **(documentObject型) doc**
 
           JXONオブジェクトに変換するドキュメントオブジェクト。
 
-        * **(JXONObject型) JXONObject**
+     * **(JXONObject型) JXONObject**
 
           変換されたJXONオブジェクト。
 
@@ -138,11 +138,11 @@
 
      _JXONTreeObject_ = **new JXONTree(_object_);**
 
-        * **(Object型) object**
+       * **(Object型) object**
 
           JXON記法で書かれたオブジェクトリテラル。省略可。
 
-       * **(JXONObject型) JXONTreeObject**
+      * **(JXONObject型) JXONTreeObject**
 
          JXONTreeオブジェクト。
 
@@ -177,7 +177,7 @@
 
    * **_@Attribute_**プロパティ
 
-     _AttributeValue_ = **_JXONObject_._JXONTreeObjectElementKeyNameLiteral['@_AttributeKeyName_']_**;
+     _AttributeValue_ = **_JXONObject_._JXONTreeObjectElementKeyNameLiteral['@AttributeKeyName']_**;
 
        * **(JXONObject型) JXONTreeObjectElementKeyNameLiteral['@AttributeKeyName']**
 
