@@ -8,12 +8,21 @@
 
  ここでは、公式とは違った形式の互換プログラムを提供するものとする。
 
-
 ### 公式ライブラリとの相違(Difference from MDN Official library)
 
- 公式ライブラリとの違いは以下の書式である。
+ 公式ライブラリとの主な違いは以下の書式である。
 
     "keyValue":"String" -> "#text":"String"
+
+ このライブラリは、XML/XHTMLの双方で利用することが可能である。
+
+### 動作環境(System Requirements)
+
+ W3C DocumentObjectModel仕様標準 , ECMAScript3以降に対応のこと。
+
+ また、以下の環境で動作することが確認されている。（いずれも最新版を推奨する）
+
+   InternetExplorer , Firefox , Safari , GoogleChrome
 
 ### JXONオブジェクトの記法(JXON Object Notation)
 
