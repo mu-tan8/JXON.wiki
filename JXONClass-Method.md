@@ -138,7 +138,7 @@
 
      _JXONTreeObject_ = **new JXONTree(_object_);**
 
-       * **(Object型) object**
+      * **(Object型) object**
 
           JXON記法で書かれたオブジェクトリテラル。省略可。
 
@@ -164,7 +164,7 @@
 
          JXONTreeオブジェクトのプロパティ値。
 
-     **_JXONObject_._JXONTreeObjectElementKeyNameLiteral_** = _JXONTreeObject_;
+    **_JXONObject_._JXONTreeObjectElementKeyNameLiteral_** = _JXONTreeObject_;
 
        * **(JXONObject型) JXONTreeObject**
 
