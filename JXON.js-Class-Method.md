@@ -1,6 +1,40 @@
 #JXON.jsのクラスとメソッド
 
-### **JXON**クラス
+### JXON.jsクラス一覧
+
+* JXON クラス
+
+  * new JXON(object) コンストラクタ
+
+  * build(doc) メソッド
+
+  * empty() メソッド
+
+  * toDOM(oDoc) メソッド
+
+  * toDOMString(oDoc) メソッド
+
+  * toJSON() メソッド**（JSON非対応環境のみ）**
+
+* JXONTreeクラス
+
+  * new JXONTree(object) コンストラクタ
+
+  * _Element_ プロパティ
+
+  * @_Attribute_ プロパティ
+
+  * #Text プロパティ
+
+  * empty() メソッド
+
+  * toDOM(oDoc) メソッド
+
+  * toDOMString(oDoc) メソッド
+
+  * toJSON() メソッド**（JSON非対応環境のみ）**
+
+### **JXON**Class
 
    JXONオブジェクト。子クラスとしてJXONTreeクラスが存在する。
 
@@ -8,7 +42,7 @@
 
    JXONオブジェクトを生成する必要がある。
 
-   * **JXON**コンストラクタ
+   * **JXON**Constructor
 
      オブジェクトから検証されたJXONオブジェクトを生成する
 
@@ -16,7 +50,7 @@
 
      引数にオブジェクトが無ければ空のJXONオブジェクトを返す
 
-     _JXONObject_ = **new JXON(_object_)**;
+     _JXONObject_ = **new JXON(_object_);**
 
      * **(Object型) object**
 
@@ -26,7 +60,7 @@
 
           JXONオブジェクト。引数がなければ空のJXONオブジェクト。
 
-   * **build()**メソッド
+   * **build()** Method
 
      ドキュメントオブジェクトからJXONオブジェクトを生成する
 
@@ -42,7 +76,7 @@
 
           変換されたJXONオブジェクト。
 
-   * **empty()**メソッド
+   * **empty()** Method
 
      JXONオブジェクトから子のJXONTreeオブジェクトを削除する
 
@@ -50,7 +84,7 @@
 
      **(void型)** **_JXONObject_.empty();**
 
-   * **toDOM()**メソッド
+   * **toDOM()** Method
 
      JXONオブジェクトからノードオブジェクトに変換したものを返す
 
@@ -78,7 +112,7 @@
 
          引数が省略された場合はdocumentオブジェクトで生成されたものとなる。
 
-   * **toDOMString()**メソッド
+   * **toDOMString()** Method
 
      JXONオブジェクトからHTML文字列に変換したものを返す
 
@@ -96,7 +130,7 @@
 
          HTML文字列に変換できなければundefinedとなる。
 
-   * **toString()**メソッド
+   * **toString()** Method
 
      JXONオブジェクトを文字列値に変換したものを返す
 
@@ -106,7 +140,7 @@
 
          オブジェクトの文字列値。
 
-   * **toJSON()**メソッド　**（JSON非対応環境のみ）**
+   * **toJSON()** Method　**（JSON非対応環境のみ）**
 
      JXONオブジェクトをJSON文字列に変換したものを返す
 
@@ -120,7 +154,7 @@
 
         JSON形式の文字列。
 
-### **JXONTree**クラス
+### **JXONTree** Class
 
    JXONオブジェクトの子クラスである。JXON記法で書かれたオブジェクトを
 
@@ -128,7 +162,7 @@
 
    JavaScriptからはプロパティとして参照やメソッドを呼ぶことができる。
 
-   * **JXONTree**コンストラクタ
+   * **JXONTree** Constructor
 
      オブジェクトからJXONTreeオブジェクトを生成する
 
@@ -146,13 +180,13 @@
 
          JXONTreeオブジェクト。
 
-   * **_Element_**プロパティ
+   * **_Element_** Property
 
      JXONObjectから該当するElementキー以下のJXONTreeオブジェクトを取得する。
 
      また、このプロパティは新しいJXONTreeオブジェクトによって内容を上書きすることができる。
 
-     _JXONTree_ = **_JXONObject_._JXONTreeObjectElementKeyNameLiteral_**;
+     _JXONTree_ = **_JXONObject_._JXONTreeObjectElementKeyNameLiteral_;**
 
        * **(JXONObject型) _JXONTreeObjectElementKeyNameLiteral_**
 
@@ -175,9 +209,9 @@
 
          上書きする位置のJXONTreeオブジェクト。中身が置き換わる。
 
-   * **_@Attribute_**プロパティ
+   * **_@Attribute_** Property
 
-     _AttributeValue_ = **_JXONObject_._JXONTreeObjectElementKeyNameLiteral['@AttributeKeyName']_**;
+     _AttributeValue_ = **_JXONObject_._JXONTreeObjectElementKeyNameLiteral[_'@AttributeKeyName'_]_;**
 
        * **(JXONObject型) JXONTreeObjectElementKeyNameLiteral['@AttributeKeyName']**
 
@@ -187,9 +221,9 @@
 
          要素の属性値。
 
-   * **#Text**プロパティ
+   * **#Text** Property
 
-     _TextValue_ = **_JXONObject_._JXONTreeObjectElementKeyNameLiteral[_'#Text'_]_**;
+     _TextValue_ = **_JXONObject_._JXONTreeObjectElementKeyNameLiteral[_'#Text'_]_;**
 
        * **(JXONObject型) JXONTreeObjectElementKeyNameLiteral['#Text']**
 
@@ -199,7 +233,7 @@
 
          要素のテキスト値。
 
-   * **empty()**メソッド
+   * **empty()** Method
 
      現在位置のJXONTreeオブジェクトから子を削除する
 
@@ -207,7 +241,7 @@
 
      **(void型)** **_JXONTreeObject_.empty();**
 
-   * **toDOM()**メソッド
+   * **toDOM()** Method
 
      現在位置のJXONTreeオブジェクトからノードオブジェクトに変換したものを返す
 
@@ -227,7 +261,7 @@
 
          引数が省略された場合はdocumentオブジェクトで生成されたものとなる。
 
-   * **toDOMString()**メソッド
+   * **toDOMString()** Method
 
      現在位置のJXONTreeオブジェクトからHTML文字列に変換したものを返す
 
@@ -245,7 +279,7 @@
 
          HTML文字列に変換できなければundefinedとなる。
 
-   * **toString()**メソッド
+   * **toString()** Method
 
      現在位置のJXONTreeオブジェクトを文字列値に変換したものを返す
 
@@ -255,7 +289,7 @@
 
          オブジェクトの文字列値。
 
-   * **toJSON()**メソッド　**（JSON非対応環境のみ）**
+   * **toJSON()** Method　**（JSON非対応環境のみ）**
 
      現在位置のJXONTreeオブジェクトをJSON文字列に変換したものを返す
 
