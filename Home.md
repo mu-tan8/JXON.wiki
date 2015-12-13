@@ -30,7 +30,7 @@
 
 ### JXON.jsのクラスとメソッド(JXON.js Class & Method)
 
-   [JXON.js Class & Method](https://github.com/mu-tan8/JXON/wiki/JXONClass-Method)
+   [JXON.js Class & Method](https://github.com/mu-tan8/JXON/wiki/JXON.js-Class-Method)
 
 ### 参考：
 
