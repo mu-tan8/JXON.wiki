@@ -17,28 +17,12 @@
 
 ### JXONオブジェクトの記法(JXON Object Notation)
 
- JXONオブジェクトには次の記法と規則がある。
 
- 1. 属性(ATTRIBUTE)ノードは@から始まるプロパティ名を属性名としてその値は属性値となる。
 
-    （但し、xmlnsを属性名として使用することはできない）
+### JXON.jsのクラスとメソッド
 
-    テキスト(TEXT)ノードは#textをプロパティ名としたその値、それら以外のプロパティ名は
+   [JXON.js Class & Method](https://github.com/mu-tan8/JXON/wiki/JXONClass-Method)
 
-    要素(ELEMENT)ノードの要素名として処理される。
+### 参考：
 
- 2. ELEMENTプロパティには複数の値としてELEMENTプロパティやATTRIBUTEプロパティ、TEXTプロパティ
-
-    或いはテキスト値(nullも含む)を内包することができる。
-
- 3. ELEMENTプロパティには配列を含むこともでき、内包されたオブジェクトやテキスト値はその数だけ
-
-    オブジェクトやテキスト値を含んだ要素が複数生成される。
-
- 4. ATTRIBUTEプロパティには単一の値のみが含まれ、その他のノードプロパティを含むことはできない。
-
- 5. TEXTプロパティには単一の値のみが含まれ、その他のノードプロパティを含むことはできない。
-
-これらを無視したオブジェクトで初期化されるとJXONエラーが発生する。
-
-MDN en-US [JXON](https://developer.mozilla.org/en-US/docs/JXON)
+   MDN en-US [JXON](https://developer.mozilla.org/en-US/docs/JXON)
