@@ -10,6 +10,8 @@
 
   * empty() メソッド //JXONObjectを空にする
 
+  * appendBranch(object) メソッド //objectをJXONTreeObjectに変換して追加する
+
   * toDOM(oDoc) メソッド //JXONObjectからDOMNodeObjectを返す
 
   * toDOMString(oDoc) メソッド //JXONObjectからHTML文字列を返す
@@ -26,9 +28,15 @@
 
   * @_Attribute_ プロパティ //JXONTreeObjectの属性値を取得・代入する
 
+  * ?_Prpcessing-Instruction_ プロパティ //JXONTreeObjectの処理命令文の値を取得・代入する
+
   * \#Text プロパティ //JXONTreeObjectのテキスト値を取得・代入する
 
+  * \#Comment プロパティ //JXONTreeObjectのコメント文の値を取得・代入する
+
   * empty() メソッド //現在位置の中のJXONTreeObjectを空にする
+
+  * appendBranch(object) メソッド //現在位置のJXONTreeObjectにobjectを変換して追加する
 
   * toDOM(oDoc) メソッド //現在位置のJXONTreeObjectからDOMNodeを返す
 
@@ -89,6 +97,22 @@
      ※このメソッドはJXONObjectの内容を変更する
 
      **(void型)** **_JXONObject_.empty();**
+
+   * **appendBranch()** Method
+
+     JXONObjectにObjectから変換されたJXONTreeObjectを追加する
+
+     ※このメソッドはJXONObjectの内容を変更する
+
+     _JXONTreeObject_ = **_JXONObject_.appendBranch(_object_);**
+
+       * **(Object型) object**
+
+         追加するJXON記法で書かれたオブジェクトリテラル。
+
+       * **(JXONObject型) JXONTreeObject**
+
+         変更されたJXONオブジェクトと同じもの。
 
    * **toDOM()** Method
 
@@ -215,9 +239,21 @@
 
          上書きする位置のJXONTreeオブジェクト。中身が置き換わる。
 
-   * **_@Attribute_** Property
+   * **?_ProcessingInstruction_** Property
 
-     _AttributeValue_ = **_JXONObject_._JXONTreeObjectElementKeyNameLiteral[_'@AttributeKeyName'_]_;**
+     _PIData_ = **_JXONTreeObject_[_'?PITargetKeyName'_];**
+
+       * **(JXONObject型) JXONTreeObject['?PITargetKeyName']**
+
+         取得するJXONTreeオブジェクトの処理命令名。
+
+       * (様々な型) **PIData**
+
+         処理命令のデータ値。
+
+   * **@_Attribute_** Property
+
+     _AttributeValue_ = **_JXONObject_._JXONTreeObjectElementKeyNameLiteral_[_'@AttributeKeyName'_];**
 
        * **(JXONObject型) JXONTreeObjectElementKeyNameLiteral['@AttributeKeyName']**
 
@@ -229,15 +265,27 @@
 
    * **#Text** Property
 
-     _TextValue_ = **_JXONObject_._JXONTreeObjectElementKeyNameLiteral[_'#Text'_]_;**
+     _TextValue_ = **_JXONObject_._JXONTreeObjectElementKeyNameLiteral_['#Text'];**
 
        * **(JXONObject型) JXONTreeObjectElementKeyNameLiteral['#Text']**
 
          取得するJXONTreeオブジェクトの要素。
 
-       * (様々な型) **AttributeValue**
+       * (様々な型) **TextValue**
 
          要素のテキスト値。
+
+   * **#Comment** Property
+
+     _CommentContent_ = _JXONTreeObject_['#Comment'];**
+
+       * **(JXONObject型) JXONTreeObject['#Comment']**
+
+         取得するJXONTreeオブジェクトのコメント文。
+
+       * (様々な型) **CommentContent**
+
+         コメント文の内容。
 
    * **empty()** Method
 
@@ -246,6 +294,22 @@
      ※このメソッドはJXONObjectの内容を変更する
 
      **(void型)** **_JXONTreeObject_.empty();**
+
+   * **appendBranch()** Method
+
+     カレントJXONTreeObjectにObjectから変換されたJXONTreeObjectを追加する
+
+     ※このメソッドはJXONObjectの内容を変更する
+
+     _JXONTreeObject_ = **_JXONTreeObject_.appendBranch(_object_);**
+
+       * **(Object型) object**
+
+         追加するJXON記法で書かれたオブジェクトリテラル。
+
+       * **(JXONObject型) JXONTreeObject**
+
+         変更されたJXONオブジェクトと同じもの。
 
    * **toDOM()** Method
 
