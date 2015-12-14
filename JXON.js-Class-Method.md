@@ -28,7 +28,7 @@
 
   * @_Attribute_ プロパティ //JXONTreeObjectの属性値を取得・代入する
 
-  * ?_Prpcessing-Instruction_ プロパティ //JXONTreeObjectの処理命令文の値を取得・代入する
+  * ?_Processing-Instruction_ プロパティ //JXONTreeObjectの処理命令文の値を取得・代入する
 
   * \#Text プロパティ //JXONTreeObjectのテキスト値を取得・代入する
 
