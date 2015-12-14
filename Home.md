@@ -12,11 +12,11 @@
 
  公式ライブラリとの主な違いは以下の書式である。
 
-    `"keyValue":"String" -> "#text":"String" // TEXT_NODE`
+    "keyValue":"String" -> "#text":"String" // TEXT_NODE
 
-    `'#comment':JXON.HTML.HEAD.toDOMString(); // COMMENT_NODE`
+    '#comment':(JXON.HTML.HEAD.toDOMString()); // COMMENT_NODE
 
-    `'?'+piname:'pidata'; // PROCESSING_INSTRUCTION_NODE`
+    '?'+piname:'pidata'; // PROCESSING_INSTRUCTION_NODE
 
  このライブラリは、XML/XHTMLの双方で利用することが可能である。
 
