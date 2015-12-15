@@ -12,6 +12,8 @@
 
   * appendBranch(object) メソッド //objectをJXONTreeObjectに変換して追加する
 
+  * validate() メソッド //JXONObjectを再検証し未初期化のオブジェクトがあればコンストラクタで部分初期化する
+
   * toDOM(oDoc) メソッド //JXONObjectからDOMNodeObjectを返す
 
   * toDOMString(oDoc) メソッド //JXONObjectからHTML文字列を返す
@@ -58,9 +60,11 @@
 
      Objectから検証されたJXONObjectを生成する
 
-     妥当でないオブジェクトを引数にいれるとエラーとなる
+     妥当でないオブジェクトであればデバッグコンソールにエラーが表示され
 
-     引数にObjectが無ければ空のJXONObjectを返す
+     該当部分はスキップされるか未定義値が代入される
+
+     正常に処理が出来ない場合や引数にObjectが無ければ空のJXONObjectを返す
 
      _JXONObject_ = **new JXON(_object_);**
 
@@ -113,6 +117,18 @@
        * **(JXONObject型) JXONTreeObject**
 
          変更されたJXONオブジェクトと同じもの。
+
+   * **validate()** Method
+
+     JXONObjectを再検証し、未初期化のオブジェクトがあれば部分的に初期化する
+
+     ※このメソッドは内容によってはJXONObjectの内容を変更する
+
+     _flag_ = **_JXONObject_.validate();**
+
+     * **(Boolean型) flag** 検証を完了できたかどうか。
+
+       trueならば正常に検証完了。falseならば検証失敗。
 
    * **toDOM()** Method
 
