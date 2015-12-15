@@ -12,7 +12,9 @@
 
   * appendBranch(object) メソッド //objectをJXONTreeObjectに変換して追加する
 
-  * validate() メソッド //JXONObjectを再検証し未初期化のオブジェクトがあればコンストラクタで部分初期化する
+  * validate() メソッド //JXONObjectを再検証し未初期化のオブジェクトがあれば
+
+    JXONTreeコンストラクタで部分的に初期化される
 
   * toDOM(oDoc) メソッド //JXONObjectからDOMNodeObjectを返す
 
@@ -126,9 +128,11 @@
 
      _flag_ = **_JXONObject_.validate();**
 
-     * **(Boolean型) flag** 検証を完了できたかどうか。
+     * **(Boolean型) flag** 
 
-       trueならば正常に検証完了。falseならば検証失敗。
+       検証を完了できたかどうか。
+
+       trueならば正常に検証完了、falseならば検証失敗を示す。
 
    * **toDOM()** Method
 
