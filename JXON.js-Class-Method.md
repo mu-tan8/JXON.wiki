@@ -6,6 +6,8 @@
 
   * new JXON(object) コンストラクタ //objectからJXONObjectを生成する
 
+  * $NAMESPACES プロパティ //JXONObject内の全ての@xmlnsを含んでいる連想配列を取得する
+
   * build(doc) メソッド //docドキュメントオブジェクトからJXONObjectを生成する
 
   * empty() メソッド //JXONObjectを空にする
@@ -31,6 +33,8 @@
   * _Element_ プロパティ //JXONTreeObjectの要素キーの値を取得・代入する
 
   * @_Attribute_ プロパティ //JXONTreeObjectの属性値を取得・代入する
+
+  * @xmlns_:prefix_ プロパティ //JXONTreeObjectの名前空間値を取得・代入する
 
   * ?_Processing-Instruction_ プロパティ //JXONTreeObjectの処理命令文の値を取得・代入する
 
@@ -77,6 +81,24 @@
      * **(JXONObject型) JXONObject**
 
           JXONオブジェクト。引数がなければ空のJXONオブジェクト。
+
+   * **$NAMESPACES** Property
+
+     最上位のJXONObjectにのみ含まれるプロパティ。通常は内部で使用するため
+
+     明示的に呼びだす必要はない。
+
+     JXONコンストラクタによる初期化やvalidate()メソッドによる検証
+
+     或いはbuild()メソッドによるJXONObjectの生成によって生成される。
+
+     _NameSpaces_ = **_JXONObject_['$NAMESPACES'];**
+
+      * **(Object型) NameSpaces**
+
+          JXONObjectに含まれる全ての@xmlns:_prefix_プロパティの
+
+          連想配列。NameSpaces['@xmlns:prefix']で参照できる。
 
    * **build()** Method
 
@@ -282,6 +304,18 @@
        * (様々な型) **AttributeValue**
 
          要素の属性値。
+
+   * **@xmlns_:prefix_** Property
+
+     _URIValue_ = **_JXONObject_._JXONTreeObjectElementKeyNameLiteral_[_'@xmlns:prefix'_];**
+
+       * **(JXONObject型) JXONTreeObjectElementKeyNameLiteral['@xmlns:prefix']**
+
+         取得するJXONTreeオブジェクトの要素にある名前空間の接頭辞。
+
+      * **(String型)** **URIValue**
+
+        要素の名前空間URI。
 
    * **#Text** Property
 
