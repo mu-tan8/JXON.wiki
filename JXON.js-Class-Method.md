@@ -305,7 +305,7 @@
 
          要素の属性値。
 
-   * **@xmlns_:prefix_** Property
+   * **@xmlns:_prefix_** Property
 
      _URIValue_ = **_JXONObject_._JXONTreeObjectElementKeyNameLiteral_[_'@xmlns:prefix'_];**
 
