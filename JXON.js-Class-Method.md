@@ -34,7 +34,7 @@
 
   * @_Attribute_ プロパティ //JXONTreeObjectの属性値を取得・代入する
 
-  * @xmlns_:prefix_ プロパティ //JXONTreeObjectの名前空間値を取得・代入する
+  * @xmlns:_prefix_ プロパティ //JXONTreeObjectの名前空間値を取得・代入する
 
   * ?_Processing-Instruction_ プロパティ //JXONTreeObjectの処理命令文の値を取得・代入する
 
