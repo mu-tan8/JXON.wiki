@@ -6,7 +6,9 @@
 
   * new JXON(object) コンストラクタ //objectからJXONObjectを生成する
 
-  * $NAMESPACES プロパティ //JXONObject内の全ての@xmlnsを含んでいる連想配列を取得する
+  * $NAMESPACES プロパティ //JXONObject内の全ての@xmlnsを含んでいる
+
+    連想配列を取得する
 
   * build(doc) メソッド //docドキュメントオブジェクトからJXONObjectを生成する
 
@@ -290,13 +292,25 @@
 
        * **(JXONObject型) _JXONTreeObjectElementKeyNameLiteral_**
 
-         取得するJXONTreeオブジェクトの要素名。プロパティ記述子によってさらに
+         取得するJXONTreeオブジェクトの要素名。要素名の文字の大小は区別される。
 
-         下の階層のプロパティを指定することもできる。
+         プロパティ記述子によってさらに下の階層のプロパティを指定することもできる。
 
        * (様々な型) **JXONTree**
 
          JXONTreeオブジェクトのプロパティ値。
+
+     `
+
+          var HTMLjxon = new JXON({'HTML':{'HEAD':{'TITLE':'document'},'BODY':{'H1':{'#text':'JXON','@ALIGN':'left'},
+
+          'H3':[{'#text':'JXON[JavaScriptXMLObjectNotation]'},{'#text':'JSON[JavaScriptObjectNotation]'}]}}});
+
+          alert(HTMLjxon.HTML.HEAD.TITLE); //documentが表示される
+
+          HTMLjxon.HTML.BODY.H3.empty(); //H3以下の全てのプロパティ内容が消える
+
+     `
 
     **_JXONObject_._JXONTreeObjectElementKeyNameLiteral_** = _JXONTreeObject_;
 
@@ -308,6 +322,12 @@
        * **(JXONObject型) JXONTreeObjectElementKeyNameLiteral**
 
          上書きする位置のJXONTreeオブジェクト。中身が置き換わる。
+
+         `
+
+             HTMLjxon.HTML.BODY.H3 = new JXONTree({'#text':'JXON'}); //'H3':{'#text':JXON}に置き換わる
+
+         `
 
    * **?_ProcessingInstruction_** Property
 
@@ -333,6 +353,10 @@
 
          要素の属性値。
 
+     `
+          HTMLjxon.HTML.BODY.H1['@ALIGN'] = 'center'; //ALIGN属性がcenterに置き換わる
+     `
+
    * **@xmlns:_prefix_** Property
 
      _URIValue_ = **_JXONObject_._JXONTreeObjectElementKeyNameLiteral_[_'@xmlns:prefix'_];**
@@ -356,6 +380,11 @@
        * (様々な型) **TextValue**
 
          要素のテキスト値。
+
+     `
+          alert(HTMLjxon.HTML.BODY.H3['#text']); //JXONが表示される
+     `
+
 
    * **#Comment** Property
 
