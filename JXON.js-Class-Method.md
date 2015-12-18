@@ -106,7 +106,7 @@
 
      JXONObjectがすでにあるならば、削除されてから新しく生成される。
 
-     ※このメソッドはJXONObjectの内容を置換する
+     ※このメソッドは**JXONObjectの内容を置換**する
 
      _JXONObject_ = **_JXONObject_.build(_doc_);**
 
@@ -122,7 +122,7 @@
 
      JXONObjectから子のJXONTreeObjectを削除する
 
-     ※このメソッドはJXONObjectの内容を変更する
+     ※このメソッドは**JXONObjectの内容を変更**する
 
      **(void型)** **_JXONObject_.empty();**
 
@@ -130,7 +130,7 @@
 
      JXONObjectにObjectから変換されたJXONTreeObjectを追加する
 
-     ※このメソッドはJXONObjectの内容を変更する
+     ※このメソッドは**JXONObjectの内容を変更**する
 
      _JXONTreeObject_ = **_JXONObject_.appendBranch(_object_);**
 
@@ -146,7 +146,7 @@
 
      JXONObjectを再検証し、未初期化のオブジェクトがあれば部分的に初期化する
 
-     ※このメソッドは内容によってはJXONObjectの内容を変更する
+     ※このメソッドは**内容によりJXONObject内の一部の型を変更**する
 
      _flag_ = **_JXONObject_.validate();**
 
@@ -202,9 +202,22 @@
 
          HTML文字列に変換できなければundefinedとなる。
 
+         
+         `
+
+             HTMLStrings = jxon.toDOMString(oDoc);
+
+             // nearly equal code.
+
+             //HTMLStrings = jxon.toDOM(oDoc).innerHTML;
+
+         `
+
    * **toString()** Method
 
      JXONオブジェクトを文字列値に変換したものを返す
+
+     ※このメソッドによってグローバルメソッドtoString()はオーバーライドされている。
 
      _ObjectValue_ = **_JXONObject_.toString();**
 
@@ -225,6 +238,21 @@
       * **(String型) JSONString**
 
         JSON形式の文字列。
+
+        `
+
+            if (this.JXON){
+
+                JSON.stringify(jxon);
+
+
+            }else{
+
+                jxon.toJSON();
+
+            }
+
+        `
 
 ### **JXONTree** Class
 
@@ -345,7 +373,7 @@
 
      カレントJXONTreeObjectから子を削除する
 
-     ※このメソッドはJXONObjectの内容を変更する
+     ※このメソッドは**JXONObjectの内容を変更**する
 
      **(void型)** **_JXONTreeObject_.empty();**
 
@@ -353,7 +381,7 @@
 
      カレントJXONTreeObjectにObjectから変換されたJXONTreeObjectを追加する
 
-     ※このメソッドはJXONObjectの内容を変更する
+     ※このメソッドは**JXONObjectの内容を変更**する
 
      _JXONTreeObject_ = **_JXONTreeObject_.appendBranch(_object_);**
 
@@ -406,6 +434,8 @@
    * **toString()** Method
 
      カレントJXONTreeObjectを文字列値に変換したものを返す
+
+     ※このメソッドによってグローバルメソッドtoString()はオーバーライドされている。
 
      _ObjectValue_ = **_JXONTreeObject_.toString();**
 
