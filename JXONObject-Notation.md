@@ -41,4 +41,66 @@
  9. PROCESSING_INSTRUCTIONプロパティ、COMMENTプロパティはXMLに従って以上の条項を遵守しつつ自由に定義する
     ことができる。
 
-これらを無視したオブジェクトで初期化されるとJXONエラーが発生する。
+ これらを無視したオブジェクトで初期化されるとJXONエラーが発生する。
+
+ 以上を踏まえると、以下の様なオブジェクトであれば正しく動作する。
+
+ `
+     {
+
+         '?xml-stylesheet':' type="text/xsl" href="temp.xsl" ',
+
+         '#comment':'XHTML/JXON',
+
+         'html':{
+
+             '@xmlns':'http://www.w3.org/1999/xhtml',
+
+             '@lang':'ja',
+
+             'head':{
+
+                 'title':'document'
+
+             },
+
+             'body':{
+
+                 'h1':'XHTML',
+
+                 'p':[{
+
+                     '#text':'この文書はXHTMLで書かれたサンプルです。\n',
+
+                     'br':null,
+
+                     '#text':'当然ながら、HTML文書でもあります。'
+
+                 },
+
+                 {
+
+                      '#text':'このサンプル文書の著作権は特に要求しません。'
+
+                 }]
+
+             }
+
+         }
+
+     }
+
+ `
+
+ <?xml-stylesheet type="text/xsl" href="temp.xsl" ?>
+ <!--XHTML/JXON-->
+ <html lang="ja">
+ <head><title>document</title></head>
+ <body>
+ <h1>XHTML</h1>
+ <p>この文書はXHTMLで書かれたサンプルです。
+ <br />当然ながらHTML文書でもあります。</p>
+ <p>このサンプル文書の著作権は特に要求しません。</p>
+ </body>
+ </html>
+
