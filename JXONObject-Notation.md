@@ -91,16 +91,18 @@
       }
 
  `
-<pre><![CDATA[
- <?xml-stylesheet type="text/xsl" href="temp.xsl" ?>
- <!--XHTML/JXON-->
- <html lang="ja">
- <head><title>document</title></head>
- <body>
- <h1>XHTML</h1>
- <p>この文書はXHTMLで書かれたサンプルです。
- <br />当然ながらHTML文書でもあります。</p>
- <p>このサンプル文書の著作権は特に要求しません。</p>
- </body>
- </html>
-]]></pre>
+
+ 出力サンプル
+
+ &lt;?xml-stylesheet type="text/xsl" href="temp.xsl" ?&gt;
+ &lt;!--XHTML/JXON--&gt;
+ &lt;html lang="ja"&gt;
+ &lt;head&gt;&lt;title&gt;document&lt;/title&gt;&lt;/head&gt;
+ &lt;body&gt;
+ &lt;h1&gt;XHTML&lt;/h1&gt;
+ &lt;p&gt;この文書はXHTMLで書かれたサンプルです。
+ &lt;br /&gt;当然ながらHTML文書でもあります。&lt;/p&gt;
+ &lt;p&gt;このサンプル文書の著作権は特に要求しません。&lt;/p&gt;
+ &lt;/body&gt;
+ &lt;/html&gt;
+
