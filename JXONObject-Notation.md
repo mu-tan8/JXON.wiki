@@ -45,8 +45,10 @@
 
  以上を踏まえると、以下の様なオブジェクトであれば正しく動作する。
 
- `
-      {
+`
+
+
+    {
 
          '?xml-stylesheet':' type="text/xsl" href="temp.xsl" ',
 
@@ -90,13 +92,13 @@
 
       }
 
- `
+
 
  出力サンプル
 
  &lt;?xml-stylesheet type="text/xsl" href="temp.xsl" ?&gt;
  &lt;!--XHTML/JXON--&gt;
- &lt;html lang="ja"&gt;
+ &lt;html xmlns="http://www.w3.org/1999/xhtml" lang="ja"&gt;
  &lt;head&gt;&lt;title&gt;document&lt;/title&gt;&lt;/head&gt;
  &lt;body&gt;
  &lt;h1&gt;XHTML&lt;/h1&gt;
