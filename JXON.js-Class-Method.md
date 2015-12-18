@@ -300,13 +300,15 @@
          JXONTreeオブジェクトのプロパティ値。
 
     `
-          var HTMLjxon = new JXON({'HTML':{'HEAD':{'TITLE':'document'},'BODY':{'H1':{'#text':'JXON','@ALIGN':'left'},
 
-          'H3':[{'#text':'JXON[JavaScriptXMLObjectNotation]'},{'#text':'JSON[JavaScriptObjectNotation]'}]}}});
+         var HTMLjxon = new JXON({'HTML':{'HEAD':{'TITLE':'document'},'BODY':{'H1':{'#text':'JXON','@ALIGN':'left'},
 
-          alert(HTMLjxon.HTML.HEAD.TITLE); //documentが表示される
+         'H3':[{'#text':'JXON[JavaScriptXMLObjectNotation]'},{'#text':'JSON[JavaScriptObjectNotation]'}]}}});
 
-          HTMLjxon.HTML.BODY.H3.empty(); //H3以下の全てのプロパティ内容が消える
+         alert(HTMLjxon.HTML.HEAD.TITLE); //documentが表示される
+
+         HTMLjxon.HTML.BODY.H3.empty(); //H3以下の全てのプロパティ内容が消える
+
     `
 
     **_JXONObject_._JXONTreeObjectElementKeyNameLiteral_** = _JXONTreeObject_;
