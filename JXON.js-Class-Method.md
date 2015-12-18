@@ -338,6 +338,18 @@
 
          処理命令のデータ値。
 
+    `
+
+        var XHTMLjxon = new JXON({'?xml-stylesheet':' type="text/xsl" href="temp.xsl" ',
+
+        'html':{'@xmlns':'http://www.w3.org/1999/xhtml','@lang':'ja',
+
+        'head':{'title':'document'},'body':{'p':null}}});
+
+        alert(XHTMLjxon['?xml-stylesheet']); //  type="text/xsl" href="temp.xsl" が表示される
+
+    `
+
    * **@_Attribute_** Property
 
      _AttributeValue_ = **_JXONObject_._JXONTreeObjectElementKeyNameLiteral_[_'@AttributeKeyName'_];**
@@ -365,6 +377,10 @@
       * **(String型)** **URIValue**
 
         要素の名前空間URI。
+
+    `
+        alert(XHTMLjxon.html['@xmlns']); //デフォルト名前空間のhttp://www.w3.org/1999/xhtmlが表示される
+    `
 
    * **#Text** Property
 
