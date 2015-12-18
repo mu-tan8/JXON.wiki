@@ -46,7 +46,7 @@
  以上を踏まえると、以下の様なオブジェクトであれば正しく動作する。
 
  `
-     {
+      {
 
          '?xml-stylesheet':' type="text/xsl" href="temp.xsl" ',
 
@@ -88,10 +88,10 @@
 
          }
 
-     }
+      }
 
  `
-
+<pre><![CDATA[
  <?xml-stylesheet type="text/xsl" href="temp.xsl" ?>
  <!--XHTML/JXON-->
  <html lang="ja">
@@ -103,4 +103,4 @@
  <p>このサンプル文書の著作権は特に要求しません。</p>
  </body>
  </html>
-
+]]></pre>
