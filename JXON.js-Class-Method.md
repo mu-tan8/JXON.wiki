@@ -205,15 +205,15 @@
          HTML文字列に変換できなければundefinedとなる。
 
          
-         `
+    `
 
-             HTMLStrings = jxon.toDOMString(oDoc);
+        HTMLStrings = jxon.toDOMString(oDoc);
 
-             // nearly equal code.
+        // nearly equal code.
 
-             //HTMLStrings = jxon.toDOM(oDoc).innerHTML;
+        //HTMLStrings = jxon.toDOM(oDoc).innerHTML;
 
-         `
+    `
 
    * **toString()** Method
 
@@ -241,20 +241,19 @@
 
         JSON形式の文字列。
 
-        `
+    `
 
-            if (this.JXON){
+         if (this.JXON){
 
-                JSON.stringify(jxon);
+            JSON.stringify(jxon); // JSON Support equal code.
 
+         }else{
 
-            }else{
+            jxon.toJSON(); // JSON not Support.
 
-                jxon.toJSON();
+         }
 
-            }
-
-        `
+     `
 
 ### **JXONTree** Class
 
@@ -300,8 +299,7 @@
 
          JXONTreeオブジェクトのプロパティ値。
 
-     `
-
+    `
           var HTMLjxon = new JXON({'HTML':{'HEAD':{'TITLE':'document'},'BODY':{'H1':{'#text':'JXON','@ALIGN':'left'},
 
           'H3':[{'#text':'JXON[JavaScriptXMLObjectNotation]'},{'#text':'JSON[JavaScriptObjectNotation]'}]}}});
@@ -309,8 +307,7 @@
           alert(HTMLjxon.HTML.HEAD.TITLE); //documentが表示される
 
           HTMLjxon.HTML.BODY.H3.empty(); //H3以下の全てのプロパティ内容が消える
-
-     `
+    `
 
     **_JXONObject_._JXONTreeObjectElementKeyNameLiteral_** = _JXONTreeObject_;
 
@@ -323,11 +320,9 @@
 
          上書きする位置のJXONTreeオブジェクト。中身が置き換わる。
 
-         `
-
-             HTMLjxon.HTML.BODY.H3 = new JXONTree({'#text':'JXON'}); //'H3':{'#text':JXON}に置き換わる
-
-         `
+    `
+         HTMLjxon.HTML.BODY.H3 = new JXONTree({'#text':'JXON'}); //'H3':{'#text':JXON}に置き換わる
+    `
 
    * **?_ProcessingInstruction_** Property
 
@@ -353,9 +348,9 @@
 
          要素の属性値。
 
-     `
-          HTMLjxon.HTML.BODY.H1['@ALIGN'] = 'center'; //ALIGN属性がcenterに置き換わる
-     `
+    `
+        HTMLjxon.HTML.BODY.H1['@ALIGN'] = 'center'; //ALIGN属性がcenterに置き換わる
+    `
 
    * **@xmlns:_prefix_** Property
 
@@ -381,9 +376,9 @@
 
          要素のテキスト値。
 
-     `
-          alert(HTMLjxon.HTML.BODY.H3['#text']); //JXONが表示される
-     `
+    `
+         alert(HTMLjxon.HTML.BODY.H3['#text']); //JXONが表示される
+    `
 
 
    * **#Comment** Property
