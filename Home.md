@@ -14,15 +14,17 @@
 
     "keyValue":"String" -> "#text":"String" // TEXT_NODE
 
+    '@xmlns'+':'+prefix:'URI' // NAMESPACE_NODE
+
     '#comment':(JXON.HTML.HEAD.toDOMString()); // COMMENT_NODE
 
-    '?'+piname:'pidata'; // PROCESSING_INSTRUCTION_NODE
+    '?'+pitarget:'pidata'; // PROCESSING_INSTRUCTION_NODE
 
  このライブラリは、XML/XHTMLの双方で利用することが可能である。
 
 ### 動作環境(System Requirements)
 
- W3C DocumentObjectModel仕様標準 , ECMAScript3以降に対応のこと。
+ W3C DocumentObjectModel(**NameSpaceはDOM Level2**)仕様標準 , ECMAScript3以降に対応のこと。
 
  また、以下の環境で動作することが確認されている。（いずれも最新版を推奨する）
 
