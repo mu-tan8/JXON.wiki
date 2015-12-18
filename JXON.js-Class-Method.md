@@ -84,6 +84,16 @@
 
           JXONオブジェクト。引数がなければ空のJXONオブジェクト。
 
+    `
+
+        var XHTMLjxon = new JXON({'?xml-stylesheet':' type="text/xsl" href="temp.xsl" ',
+
+        'html':{'@xmlns':'http://www.w3.org/1999/xhtml','@lang':'ja',
+
+        'head':{'title':'document'},'body':{'p':null}}});
+
+    `
+
    * **$NAMESPACES** Property
 
      最上位のJXONObjectにのみ含まれるプロパティ。通常は内部で使用するため
@@ -119,6 +129,24 @@
      * **(JXONObject型) JXONObject**
 
           変換されたJXONオブジェクト。
+
+    `
+
+         var oXHR = new XMLHttpRequest();
+
+         var jxon = new JXON({'html':{'head':{'title':'error'},'body':'request failed'}});
+
+         oXHR.onload = function (){
+
+            jxon.build(oXHR.responseXML); //jxonの内容がoXHRで取得したXMLのJXONObjectに置き換わる。
+
+         }
+
+         oXHR.open('get','./xhtml.xml');
+
+         oXHR.send(null);
+
+    `
 
    * **empty()** Method
 
@@ -185,6 +213,10 @@
          単体の要素ノードであれば単一の要素ノードオブジェクトである。
 
          引数が省略された場合はdocumentオブジェクトで生成されたものとなる。
+
+    `
+        jxon.toDOM(); //responseXMLと内容がほぼ同じ結果になる。
+    `
 
    * **toDOMString()** Method
 
@@ -339,15 +371,7 @@
          処理命令のデータ値。
 
     `
-
-        var XHTMLjxon = new JXON({'?xml-stylesheet':' type="text/xsl" href="temp.xsl" ',
-
-        'html':{'@xmlns':'http://www.w3.org/1999/xhtml','@lang':'ja',
-
-        'head':{'title':'document'},'body':{'p':null}}});
-
         alert(XHTMLjxon['?xml-stylesheet']); //  type="text/xsl" href="temp.xsl" が表示される
-
     `
 
    * **@_Attribute_** Property
