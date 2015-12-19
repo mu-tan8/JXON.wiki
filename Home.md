@@ -20,7 +20,7 @@
 
     '?'+pitarget:'pidata'; // PROCESSING_INSTRUCTION_NODE
 
- このライブラリは、XML/XHTMLの双方で利用することが可能である。
+ このライブラリは、XML/HTMLの双方で利用することが可能である。
 
 ### 動作環境(System Requirements)
 
@@ -28,7 +28,7 @@
 
  また、以下の環境で動作することが確認されている。（いずれも最新版を推奨する）
 
-   InternetExplorer , Firefox , Safari , GoogleChrome
+   InternetExplorer(Trident) , Firefox(Gecko) , Safari(Webkit) , GoogleChrome(Blink)
 
 ### JXONオブジェクトの記法(JXON Object Notation)
 
