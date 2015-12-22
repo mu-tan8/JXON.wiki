@@ -20,9 +20,9 @@
 
     JXONTreeコンストラクタで部分的に初期化される
 
-  * toDOM(oDoc) メソッド //JXONObjectからDOMNodeObjectを返す
+  * toDOM(oDoc) メソッド //JXONObjectから生成されたDOMNodeObjectを返す
 
-  * toDOMString(oDoc) メソッド //JXONObjectからHTML文字列を返す
+  * toDOMString(oDoc) メソッド //JXONObjectから生成されたHTML文字列を返す
 
   * toString() メソッド //オブジェクトの文字列を返す
 
@@ -190,8 +190,6 @@
 
      JXONオブジェクトからDOMNodeObjectに変換したものを返す
 
-     JXONオブジェクトがノード断片に相当するものであればNodeListObjectが返される
-
      引数にドキュメントオブジェクトを入れるとそのドキュメントオブジェクトによって
 
      ノードオブジェクトが生成される。省略するとデフォルトのブラウザオブジェクトの
@@ -204,13 +202,15 @@
 
          ノードを生成するドキュメントオブジェクト。省略可。
 
-       * **(DOMNodeObject型 || DOMNodeListObject型) DOMObjects**
+       * **(DOMDocumentFragmentObject型 || DOMNodeListObject型) DOMObjects**
 
          変換されたDOMノードオブジェクト。
 
-         生成されたノードが複数であればノードリスト配列オブジェクト、
+         引数によって渡されたオブジェクトがDocumentFragmentに対応しているならば
 
-         単体の要素ノードであれば単一の要素ノードオブジェクトである。
+         生成されたDocumentFragmentオブジェクトをそのまま返し、対応していなければ
+
+         ノードの数に関係なくノードリスト配列オブジェクトを返す。
 
          引数が省略された場合はdocumentオブジェクトで生成されたものとなる。
 
@@ -469,13 +469,11 @@
 
          ノードを生成するドキュメントオブジェクト。省略可。
 
-       * **(DOMNodeObject型 || DOMNodeListObject型) DOMObjects**
+       * **(DOMDocumentFragmentObject型 || DOMNodeListObject型) DOMObjects**
 
          変換されたDOMノードオブジェクト。
 
-         生成されたノードが複数であればノードリスト配列オブジェクト、
-
-         単体の要素ノードであれば単一の要素ノードオブジェクトである。
+         JXONクラスのtoDOM()メソッドに同じものである。
 
          引数が省略された場合はdocumentオブジェクトで生成されたものとなる。
 
