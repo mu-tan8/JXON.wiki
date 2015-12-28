@@ -174,11 +174,11 @@
 
      `
 
-         alert(JSON.stringify(new JXON({'#comment':'html'})
+          alert(JSON.stringify(new JXON({'#comment':'html'})
 
-         .appendBranch({'HTML':{'HEAD':{'TITLE':'document'},'BODY':null}})));
+          .appendBranch({'HTML':{'HEAD':{'TITLE':'document'},'BODY':null}})));
 
-         //{"#comment":"html","HTML":{"HEAD":{"TITLE":"document"},"BODY":null}}が表示される
+          //{"#comment":"html","HTML":{"HEAD":{"TITLE":"document"},"BODY":null}}が表示される
 
      `
 
