@@ -172,6 +172,16 @@
 
          変更されたJXONオブジェクトと同じもの。
 
+     `
+
+         alert(JSON.stringify(new JXON({'#comment':'html'})
+
+         .appendBranch({'HTML':{'HEAD':{'TITLE':'document'},'BODY':null}})));
+
+         //{"#comment":"html","HTML":{"HEAD":{"TITLE":"document"},"BODY":null}}が表示される
+
+     `
+
    * **validate()** Method
 
      JXONObjectを再検証し、未初期化のオブジェクトがあれば部分的に初期化する
@@ -425,7 +435,7 @@
 
    * **#Comment** Property
 
-     _CommentContent_ = _JXONTreeObject_['#Comment'];**
+     _CommentContent_ = **_JXONTreeObject_['#Comment'];**
 
        * **(JXONObject型) JXONTreeObject['#Comment']**
 
@@ -459,6 +469,14 @@
 
          変更されたJXONオブジェクトと同じもの。
 
+     `
+
+          jxon.html.body.appendBranch({'p':{'#text':jxon.html.head.toDOMString()}});
+
+          //jxon.html.bodyにhead内の中身をp['#text']として追加する
+
+     `
+
    * **toDOM()** Method
 
      カレントJXONTreeObjectからDOMNodeObjectに変換したものを返す
@@ -477,6 +495,14 @@
 
          引数が省略された場合はdocumentオブジェクトで生成されたものとなる。
 
+     `
+
+          document.body.appendChild(HTMLjxon.HTML.BODY.toDOM());
+
+          //document.bodyにHTMLjxonのBODYの中身がノードに変換されて追加される。
+
+     `
+
    * **toDOMString()** Method
 
      カレントJXONTreeObjectからHTML文字列に変換したものを返す
@@ -494,6 +520,14 @@
          変換されたノードオブジェクトのHTML文字列。
 
          HTML文字列に変換できなければundefinedとなる。
+
+     `
+
+          jxon.html.head = new JXONTree({'#comment':jxon.html.head.toDOMString()});
+
+          //jxonのheadの中身をHTML文字列化して#commentプロパティとして自身を上書きする
+
+     `
 
    * **toString()** Method
 
