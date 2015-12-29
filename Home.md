@@ -4,9 +4,11 @@
 
  プログラム群の一般総称である。
 
- 主に、Mozilla Developer Network(以下MDN)を中心にライブラリが創られているが、
+ 主に、Mozilla Developer Network(以下**MDN**)を中心にライブラリが創られているが、
 
  ここでは、公式とは違った形式の互換プログラムを提供するものとする。
+
+ github [https://github.com/mu-tan8/JXON.git](https://github.com/mu-tan8/JXON)
 
 ### 公式ライブラリとの相違(Difference from MDN Official library)
 
@@ -24,7 +26,7 @@
 
 ### 動作環境(System Requirements)
 
- W3C DocumentObjectModel(**NameSpaceはDOM Level2**)仕様標準 , ECMAScript3以降に対応のこと。
+ W3C **DocumentObjectModel**(**NameSpaceはDOM Level2**)仕様標準 , **ECMAScript3以降**に対応のこと。
 
  また、以下の環境で動作することが確認されている。（いずれも最新版を推奨する）
 
@@ -41,3 +43,4 @@
 ### 参考：
 
    MDN en-US [JXON](https://developer.mozilla.org/en-US/docs/JXON)
+
