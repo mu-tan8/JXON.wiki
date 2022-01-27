@@ -2,9 +2,9 @@
 
  JXONとは、XMLからJavascriptオブジェクトへの可換変換を行う
 
- プログラム群の一般総称である。
+ プログラム群の俗称である。
 
- 主に、Mozilla Developer Network(以下**MDN**)を中心にライブラリが創られているが、
+ 主に、Mozilla Developer Network(以下**MDN**)などを中心にライブラリのサンプルが創られていたが、
 
  ここでは、公式とは違った形式の互換プログラムを提供するものとする。
 
@@ -24,6 +24,12 @@
 
  このライブラリは、XML/HTMLの双方で利用することが可能である。
 
+### 仕様(formula)
+
+   JXON 1.0
+
+   JXON 1.1
+
 ### 動作環境(System Requirements)
 
  W3C **DocumentObjectModel**(**NameSpaceはDOM Level2**)仕様標準 , **ECMAScript3以降**に対応のこと。
@@ -40,7 +46,10 @@
 
    [JXON.js Class & Method](https://github.com/mu-tan8/JXON/wiki/JXON.js-Class-Method)
 
-### 参考：
+### 参考(Consultation)：
 
-   MDN en-US [JXON](https://developer.mozilla.org/en-US/docs/JXON)
+   MDN en-US JXON https: //developer.mozilla.org/en-US/docs/JXON (Unlinked.)
 
+   MDN en-US [How to create a DOM tree](https://developer.mozilla.org/en-US/docs/Web/API/Document_object_model/How_to_create_a_DOM_tree)
+
+   MDN ja-JP [DOM ツリーの作成方法](https://developer.mozilla.org/ja/docs/Web/API/Document_object_model/How_to_create_a_DOM_tree)
