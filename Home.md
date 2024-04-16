@@ -12,29 +12,29 @@
 
 ### バージョン毎の違い
 
-   JXON 1.x
+* JXON 1.x
 
-   公式ライブラリに近い書式。
+    公式ライブラリに近い書式。
 
-   このライブラリは、ECMAScript3相当である。
+    このライブラリは、ECMAScript3相当である。
 
-   JXON 2.x
+* JXON 2.x
 
-   公式とは違う書式。
+    公式とは違う書式。
 
-   大きな変更点は、順序を持つノード（Element,Text,Comment,Processing Instruction）がArray-like Objectに内包されることと
+    大きな変更点は、順序を持つノード（Element,Text,Comment,Processing Instruction）がArray-like Objectに内包されることと
 
-   要素ノードのプロパティとしてAttribute及びNamespaceノードが内包されることにある。
+    要素ノードのプロパティとしてAttribute及びNamespaceノードが内包されることにある。
 
-   このライブラリは、ECMAScript2021(ES13)相当である。
+    このライブラリは、ECMAScript2021(ES13)相当である。
 
 ### 仕様(formula)
 
-   JXON 1.0
+   * JXON 1.0
 
-   JXON 1.1
+   * JXON 1.1
 
-   公式ライブラリとの相違(Difference from MDN Official library)
+       公式ライブラリとの相違(Difference from MDN Official library)
 
        公式ライブラリとの主な違いは以下の書式である。
 
@@ -62,7 +62,9 @@
 
 ### JXON.jsのクラスとメソッド(JXON.js Class & Method)
 
-   [JXON.js Class & Method](https://github.com/mu-tan8/JXON/wiki/JXON.js-Class-Method)
+   [JXON 1.x Class & Method](https://github.com/mu-tan8/JXON/wiki/JXON-1.x-Class-Method)
+
+   [JXON 2.x Class & Method](https://github.com/mu-tan8/JXON/wiki/JXON-2.x-Class-Method)
 
 ### 参考(Consultation)：
 
