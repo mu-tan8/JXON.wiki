@@ -18,7 +18,7 @@
 
 * JXONTreeクラス
 
-  * new JXONTree() コンストラクタ //JXONTreeObjectを生成する**（呼び出すことはできない）**
+  * new JXONTree() コンストラクタ //JXONTreeObjectを生成する（ **呼び出すことはできない** ）
 
   * _Element_ プロパティ //JXONTreeObjectの要素キーの値を取得する
 
@@ -83,9 +83,9 @@
 
          const jxon = new JXON();
 
-         jxon.ondone = (e)=>{console.log(e)}; // doneイベントが発生するとJXONObjectがコンソールに表示される
+         jxon.ondone = (e)=>{console.log(e.detail.result)}; // doneイベントが発生するとJXONObjectがコンソールに表示される
 
-         jxon.onfail = (e)=>{console.warn(e)}; // failイベントが発生するとErrorがコンソールに表示される
+         jxon.onfail = (e)=>{console.warn(e.detail.message)}; // failイベントが発生するとErrorがコンソールに表示される
 
          jxon.build(document) // HTMLオブジェクトをJXONObjectに変換する。
 
@@ -94,6 +94,86 @@
              .catch((w)=>console.warn(w)); // onfailと同じ結果になる
 
      `
+
+   * **unbuild(_opt_)** Method
+
+     JXONObjectからHTMLオブジェクトまたはXMLオブジェクトを生成するPromiseを返す
+
+     _DocumentObject_ = **_JXONObject_.unbuild(_opt_);**
+
+     * **(boolean型) opt**
+
+          true: HTMLオブジェクト
+
+          null: XMLオブジェクト
+
+     * **(Promise) DocumentObject**
+
+          JXONオブジェクトのPromise。変換に成功するとdoneイベントが発生してHTMLオブジェクト , XMLオブジェクトが取得できるようになる
+
+     `
+
+         const jxon = new JXON();
+
+         jxon.ondone = (e)=>{console.log(e.detail.result)}; // doneイベントが発生する度に結果がコンソールに表示される
+
+         jxon.onfail = (e)=>{console.warn(e.detail.message)}; // failイベントが発生する度にErrorがコンソールに表示される
+
+         jxon.build(document) // HTMLオブジェクトをJXONObjectに変換する。
+
+             .then((w)=>console.log(w)) // 成功時にはJXONObjectがコンソールに表示される
+
+             .catch((w)=>console.warn(w)); // 失敗時にはErrorがコンソールに表示される
+
+             .then((w)=>Promise.all([
+
+                  w.unbuild().then((x)=>new XMLSerializer().serializeToString(x)) ,
+
+                  w.unbuild(true).then((x)=>x.documentElement.outerHTML)
+
+             ])) // JXONObjectからXML文字列とHTML文字列を生成する
+
+             .then((w)=>console.log(...w)) // XMLとHTMLの文字列がそれぞれ生成されたらその文字列がコンソールに表示される
+
+             .catch((w)=>console.warn(...w)); //失敗したならErrorがコンソールに表示される
+
+     `
+
+
+   * **stringify()** Method
+
+     JXONObjectを生成するPromiseを返す
+
+     _String_ = **_JXONObject_.stringify();**
+
+     * **(Promise) String**
+
+          JXONオブジェクトのPromise。変換に成功するとdoneイベントが発生してJSON文字列が取得できるようになる
+
+     `
+
+         const jxon = new JXON();
+
+         jxon.ondone = (e)=>{console.log(e.detail.result)}; // doneイベントが発生する度に結果がコンソールに表示される
+
+         jxon.onfail = (e)=>{console.warn(e.detail.message)}; // failイベントが発生する度にErrorがコンソールに表示される
+
+         jxon.build(document) // HTMLオブジェクトをJXONObjectに変換する。
+
+             .then((w)=>console.log(w)) // 成功時にはJXONObjectがコンソールに表示される
+
+             .catch((w)=>console.warn(w)); // 失敗時にはErrorがコンソールに表示される
+
+             .then((w)=>w.stringify()) // JXONObjectを基にJSON文字列を生成する
+
+             .then((w)=>console.log(w)) // 成功時にJSON文字列がコンソールに表示される
+
+             .catch((w)=>console.warn(w)); // 失敗時にErrorがコンソールに表示される
+
+     `
+
+
+
 
 ### **JXONTree** Class
 
