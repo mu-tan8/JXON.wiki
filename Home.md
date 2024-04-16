@@ -10,19 +10,23 @@
 
  github [https://github.com/mu-tan8/JXON.git](https://github.com/mu-tan8/JXON)
 
-### 公式ライブラリとの相違(Difference from MDN Official library)
+### バージョン毎の違い
 
- 公式ライブラリとの主な違いは以下の書式である。
+   JXON 1.x
 
-    "keyValue":"String" -> "#text":"String" // TEXT_NODE
+     公式ライブラリに近い書式。
 
-    '@xmlns'+':'+prefix:'URI' // NAMESPACE_NODE
+     このライブラリは、ECMAScript3相当である。
 
-    '#comment':(JXON.HTML.HEAD.toDOMString()); // COMMENT_NODE
+   JXON 2.x
 
-    '?'+pitarget:'pidata'; // PROCESSING_INSTRUCTION_NODE
+      公式とは違う書式。
 
- このライブラリは、XML/HTMLの双方で利用することが可能である。
+      大きな変更点は、順序を持つノード（Element,Text,Comment,Processing Instruction）がArray-like Objectに内包されることと
+
+      要素ノードのプロパティとしてAttribute及びNamespaceノードが内包されることにある。
+
+      このライブラリは、ECMAScript2021(ES13)相当である。
 
 ### 仕様(formula)
 
@@ -30,9 +34,23 @@
 
    JXON 1.1
 
+     公式ライブラリとの相違(Difference from MDN Official library)
+
+       公式ライブラリとの主な違いは以下の書式である。
+
+         "keyValue":"String" -> "#text":"String" // TEXT_NODE
+
+         '@xmlns'+':'+prefix:'URI' // NAMESPACE_NODE
+
+         '#comment':(JXON.HTML.HEAD.toDOMString()); // COMMENT_NODE
+
+         '?'+pitarget:'pidata'; // PROCESSING_INSTRUCTION_NODE
+
+       このライブラリは、XML/HTMLの双方で利用することが可能である。
+
 ### 動作環境(System Requirements)
 
- W3C **DocumentObjectModel**(**NameSpaceはDOM Level2**)仕様標準 , **ECMAScript3以降**に対応のこと。
+ W3C **DocumentObjectModel**(**NameSpaceはDOM Level2**)仕様標準 , **ECMAScript2021以降**に対応のこと。
 
  また、以下の環境で動作することが確認されている。（いずれも最新版を推奨する）
 
