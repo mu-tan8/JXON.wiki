@@ -61,7 +61,47 @@
 
         const jxon = new JXON();
 
+   * **ondone** Property
 
+      doneイベント発生時のハンドラを設定・取得する
+
+      _JXONObject_.ondone = _handler_|null
+
+      * **(function) _handler_**
+
+          イベントハンドラとして設定する関数
+
+          doneイベントはJXONObjectのPromiseが成功する度に発生する
+
+   * **done** Event
+
+      (number) 0|1|2|3 = _event_.detail.resultType
+
+          0 : JXONObject
+
+          1 : String
+
+          2 : XML
+
+          3 : HTML
+
+      (JXONObject) JXONObject|(String) JSON|(XML) XML|(HTML) HTML = _event_.detail.result
+
+   * **onfail** Property
+
+      failイベント発生時のハンドラを設定・取得する
+
+      _JXONObject_.onfail = _handler_|null
+
+      * **(function) _handler_**
+
+          イベントハンドラとして設定する関数
+
+          failイベントはJXONObjectのPromiseが失敗する度に発生する
+
+   * **fail** Event
+
+     (Error) Error = _event_.detail.message
 
    * **build(_doc_|_object_)** Method
 
@@ -131,9 +171,9 @@
 
                   w.unbuild(true).then((x)=>x.documentElement.outerHTML)
 
-             ])) // JXONObjectからXML文字列とHTML文字列を生成する
+             ])) // JXONObjectからXML文字列の生成とHTML文字列の生成を同時に行う
 
-             .then((w)=>console.log(...w)) // XMLとHTMLの文字列がそれぞれ生成されたらその文字列がコンソールに表示される
+             .then((w)=>console.log(...w)) // XMLとHTMLの文字列がそれぞれ生成されたらそれらの文字列がコンソールに表示される
 
              .catch((w)=>console.warn(...w)); //失敗したならErrorがコンソールに表示される
 
