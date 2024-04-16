@@ -18,7 +18,7 @@
 
 * JXONTreeクラス
 
-  * new JXONTree() コンストラクタ //JXONTreeObjectを生成する
+  * new JXONTree() コンストラクタ //JXONTreeObjectを生成する**（呼び出すことはできない）**
 
   * _Element_ プロパティ //JXONTreeObjectの要素キーの値を取得する
 
@@ -107,7 +107,7 @@
 
      オブジェクトからJXONTreeObjectを生成する
 
-     親クラスのJXONコンストラクタによって自動的に生成されるものであり
+     親クラスのJXONコンストラクタによって自動的に生成されるものであり、外部から呼び出すことはできない。
 
      _JXONTreeObject_ = **new JXONTree();**
 
