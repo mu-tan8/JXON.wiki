@@ -14,19 +14,19 @@
 
    JXON 1.x
 
-     公式ライブラリに近い書式。
+   公式ライブラリに近い書式。
 
-     このライブラリは、ECMAScript3相当である。
+   このライブラリは、ECMAScript3相当である。
 
    JXON 2.x
 
-      公式とは違う書式。
+   公式とは違う書式。
 
-      大きな変更点は、順序を持つノード（Element,Text,Comment,Processing Instruction）がArray-like Objectに内包されることと
+   大きな変更点は、順序を持つノード（Element,Text,Comment,Processing Instruction）がArray-like Objectに内包されることと
 
-      要素ノードのプロパティとしてAttribute及びNamespaceノードが内包されることにある。
+   要素ノードのプロパティとしてAttribute及びNamespaceノードが内包されることにある。
 
-      このライブラリは、ECMAScript2021(ES13)相当である。
+   このライブラリは、ECMAScript2021(ES13)相当である。
 
 ### 仕様(formula)
 
@@ -34,7 +34,7 @@
 
    JXON 1.1
 
-     公式ライブラリとの相違(Difference from MDN Official library)
+   公式ライブラリとの相違(Difference from MDN Official library)
 
        公式ライブラリとの主な違いは以下の書式である。
 
@@ -56,7 +56,7 @@
 
    InternetExplorer(Trident) , Firefox(Gecko) , Safari(Webkit) , GoogleChrome(Blink)
 
-### JXONオブジェクトの記法(JXON Object Notation)
+### JXONオブジェクトの記法(JXON 1.x Object Notation)
 
    [JXONObject Notation](https://github.com/mu-tan8/JXON/wiki/JXONObject-Notation)
 
