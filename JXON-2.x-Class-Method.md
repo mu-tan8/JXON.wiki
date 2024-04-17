@@ -135,7 +135,7 @@
 
           failイベントはJXONObjectのPromiseが失敗する度に発生する
 
-   * **build(_doc_|_object_)** Method
+   * async **build(_doc_|_object_)** Method
 
      ドキュメントオブジェクトまたはobjectからJXONObjectを生成するPromiseを返す
 
@@ -167,7 +167,7 @@
 
      `
 
-   * **unbuild(_opt_)** Method
+   * async **unbuild(_opt_)** Method
 
      JXONObjectからHTMLオブジェクトまたはXMLオブジェクトを生成するPromiseを返す
 
@@ -185,13 +185,35 @@
 
      `
 
+         let o = JSON.parse(`[
+
+            {"!doctype":{"publicID":"","systemID":""}},
+
+            {"html":[
+
+               {"body":[
+
+                   {"#text":"\\n"},
+
+                   {"script":[
+
+                       {"#text":"//<!--\\nwindow.onload = (e)=>{\\n\\tconsole.log(\\"test code.\\\\n\\");\\n};\\n//-->"}
+
+                   ],"@type":"text/javascript"}
+
+               ]}
+
+            ],"@xmlns":"http://www.w3.org/1999/xhtml"}
+
+         ]`); // JSON文字列をObjectに変換
+
          const jxon = new JXON();
 
          jxon.ondone = (e)=>{console.log(e.detail.result)}; // doneイベントが発生する度に結果がコンソールに表示される
 
          jxon.onfail = (e)=>{console.warn(e.detail.message)}; // failイベントが発生する度にErrorがコンソールに表示される
 
-         jxon.build(document) // HTMLオブジェクトをJXONObjectに変換する。
+         jxon.build(o) // ObjectをJXONObjectに変換する。
 
              .then((w)=>console.log(w)) // 成功時にはJXONObjectがコンソールに表示される
 
@@ -212,7 +234,7 @@
      `
 
 
-   * **stringify()** Method
+   * async **stringify()** Method
 
      JXONObjectを生成するPromiseを返す
 
