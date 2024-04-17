@@ -6,19 +6,31 @@
 
   * new JXON() コンストラクタ //JXONObjectを生成する
 
+  * done イベント // JXONObjectのPromiseが正常に終了した際に発生するイベント
+
+  * fail イベント // JXONObjectのPromiseが失敗した際に発生するイベント
+
   * ondone プロパティ //JXONObjectにDoneイベント発生時のハンドラを設定する
 
   * onfail プロパティ //JXONObjectにFailイベント発生時のハンドラを設定する
 
-  * build(doc|object) メソッド //docドキュメントオブジェクトまたはobjectからJXONObjectを生成する
+  * async build(doc|object) メソッド //docドキュメントオブジェクトまたはobjectからJXONObjectを生成する
 
-  * unbuild(opt) メソッド //optがtrueであればHTMLオブジェクト、それ以外であればXMLオブジェクトを返すPromiseを生成する
+  * async unbuild(opt) メソッド //optがtrueであればHTMLオブジェクト、それ以外であればXMLオブジェクトを返すPromiseを生成する
 
-  * stringify() メソッド //JSON文字列を返すPromiseを生成する
+  * async stringify() メソッド //JSON文字列を返すPromiseを生成する
 
 * JXONTreeクラス
 
   * new JXONTree() コンストラクタ //JXONTreeObjectを生成する（ **呼び出すことはできない** ）
+
+  * done イベント // JXONTreeObjectのPromiseが正常に終了した際に発生するイベント
+
+  * fail イベント // JXONTreeObjectのPromiseが失敗した際に発生するイベント
+
+  * ondone プロパティ //JXONTreeObjectにDoneイベント発生時のハンドラを設定する
+
+  * onfail プロパティ //JXONTreeObjectにFailイベント発生時のハンドラを設定する
 
   * _Element_ プロパティ //JXONTreeObjectの要素キーの値を取得する
 
@@ -32,13 +44,13 @@
 
   * \#Comment プロパティ //JXONTreeObjectのコメント文の値を取得する
 
-  * branch(object)  //
+  * async branch(object) メソッド //JXONTreeObject配下にobjectから生成したJXONTreeObjectを追加する
 
-  * graft(doc)  //
+  * async graft(doc) メソッド //JXONTreeObject配下にドキュメントオブジェクトから生成したJXONTreeObjectを追加する
 
-  * write(opt)  //
+  * async write(opt) メソッド //JXONTreeObject配下からドキュメントオブジェクトを生成する
 
-  * stringify()  //
+  * async stringify() メソッド //JXONTreeObject配下からJSON文字列を生成する
 
 
 ### **JXON** Class
@@ -61,6 +73,44 @@
 
         const jxon = new JXON();
 
+   * **done** Event
+
+      JXONObjectのPromiseが正常に終了した際に発生するイベント
+
+      (number) 0|1|2|3 = _event_.detail.resultType
+
+       * 0 : resultプロパティの値はJXONObject
+
+       * 1 : resultプロパティの値はString
+
+       * 2 : resultプロパティの値はXMLDocument
+
+       * 3 : resultプロパティの値はHTMLDocument
+
+      (JXONObject) _JXONObject_|(String) _JSON_|(XMLDocument) _XML_|(HTMLDocument) _HTML_ = _event_.detail.result
+
+      * _JXONObject_
+
+        読み込みが完了したJXONObjectへの参照オブジェクト
+
+      * _JSON_
+
+        変換結果のJSON文字列
+
+      * _XML_
+
+        変換結果のXMLオブジェクト
+
+      * _HTML_
+
+        変換結果のHTMLオブジェクト
+
+   * **fail** Event
+
+     JXONObjectのPromiseが失敗した際に発生するイベント
+
+     (Error) Error = _event_.detail.message
+
    * **ondone** Property
 
       doneイベント発生時のハンドラを設定・取得する
@@ -73,20 +123,6 @@
 
           doneイベントはJXONObjectのPromiseが成功する度に発生する
 
-   * **done** Event
-
-      (number) 0|1|2|3 = _event_.detail.resultType
-
-          0 : JXONObject
-
-          1 : String
-
-          2 : XML
-
-          3 : HTML
-
-      (JXONObject) JXONObject|(String) JSON|(XML) XML|(HTML) HTML = _event_.detail.result
-
    * **onfail** Property
 
       failイベント発生時のハンドラを設定・取得する
@@ -98,10 +134,6 @@
           イベントハンドラとして設定する関数
 
           failイベントはJXONObjectのPromiseが失敗する度に発生する
-
-   * **fail** Event
-
-     (Error) Error = _event_.detail.message
 
    * **build(_doc_|_object_)** Method
 
