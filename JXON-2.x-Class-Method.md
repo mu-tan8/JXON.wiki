@@ -285,6 +285,105 @@
 
      _JXONTreeObject_ = **new JXONTree();**
 
-      * **(JXONObject型) JXONTreeObject**
+      * **(JXONTreeObject型) JXONTreeObject**
 
          JXONTreeオブジェクト。
+
+   * **done** Event
+
+      JXONTreeObjectのPromiseが正常に終了した際に発生するイベント
+
+      (number) 0|1|2|3 = _event_.detail.resultType
+
+       * 0 : resultプロパティの値はJXONObject
+
+       * 1 : resultプロパティの値はString
+
+       * 2 : resultプロパティの値はXMLDocument
+
+       * 3 : resultプロパティの値はHTMLDocument
+
+      (JXONTreeObject) _JXONTreeObject_|(String) _JSON_|(XMLDocument) _XML_|(HTMLDocument) _HTML_ = _event_.detail.result
+
+      * _JXONTreeObject_
+
+        読み込みが完了したJXONTreeObjectへの参照オブジェクト
+
+      * _JSON_
+
+        変換結果のJSON文字列
+
+      * _XML_
+
+        変換結果のXMLオブジェクト
+
+      * _HTML_
+
+        変換結果のHTMLオブジェクト
+
+   * **fail** Event
+
+     JXONTreeObjectのPromiseが失敗した際に発生するイベント
+
+     (Error) Error = _event_.detail.message
+
+   * **ondone** Property (inherit)
+
+      doneイベント発生時のハンドラを設定・取得する
+
+      _JXONTreeObject_.ondone = _handler_|null
+
+      * **(function) _handler_**
+
+          イベントハンドラとして設定する関数
+
+          doneイベントはJXONObjectのPromiseが成功する度に発生する
+
+   * **onfail** Property (inherit)
+
+      failイベント発生時のハンドラを設定・取得する
+
+      _JXONTreeObject_.onfail = _handler_|null
+
+      * **(function) _handler_**
+
+          イベントハンドラとして設定する関数
+
+          failイベントはJXONObjectのPromiseが失敗する度に発生する
+
+
+
+   * async **stringify()** Method
+
+     JSONを生成するPromiseを返す
+
+     _String_ = **_JXONObject_.stringify();**
+
+     * **(Promise) String**
+
+          JXONオブジェクトのPromise。変換に成功するとdoneイベントが発生してJSON文字列が取得できるようになる
+
+     `
+
+         const jxon = new JXON();
+
+         jxon.ondone = (e)=>{console.log(e.detail.result)}; // doneイベントが発生する度に結果がコンソールに表示される
+
+         jxon.onfail = (e)=>{console.warn(e.detail.message)}; // failイベントが発生する度にErrorがコンソールに表示される
+
+         jxon.build(document) // HTMLオブジェクトをJXONObjectに変換する。
+
+             .then((w)=>console.log(w)) // 成功時にはJXONObjectがコンソールに表示される
+
+             .catch((w)=>console.warn(w)); // 失敗時にはErrorがコンソールに表示される
+
+             .then(async(w)=>await w[1]) // JXONObjectの1番目のノードを参照する
+
+             .then((w)=>w.stringify()) // JXONTreeObjectを基にJSON文字列を生成する
+
+             .then((w)=>console.log(w)) // 成功時にJSON文字列がコンソールに表示される
+
+             .catch((w)=>console.warn(w)); // 失敗時にErrorがコンソールに表示される
+
+     `
+
