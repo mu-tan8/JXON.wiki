@@ -12,40 +12,40 @@ DOMオブジェクトにおいてノードは大きく二つに分けられる�
 
   * ### DocumentTypeDeclaration
 
-    {"!doctype":{"publicID":"","systemID":""}}
+    {"**!doctype**":{"**publicID**":"","**systemID**":""}}
 
   * ### Element
 
-    {[_element\_name_]:[..._OrderedNodes_],..._UnOrderedNodes_}
+    {"_element\_name_":[..._OrderedNodes_],..._UnOrderedNodes_}
 
 * ## 順序付きノード(OrderedNodes)
 
   * ### Processing Instruction
 
-    {"?"+_target_:_data_}
+    {"**?**_target_":_data_}
 
   * ### Text
 
-    {"#text":_text\_value_}
+    {"**#text**":_text\_value_}
 
   * ### CDATASection
 
-    {"#cdata-section":_cdata\_value_}
+    {"**#cdata-section**":_cdata\_value_}
 
   * ### Comment
 
-    {"#comment":_comment\_value_}
+    {"**#comment**":_comment\_value_}
 
 * ## 順序無しノード(UnOrderedNodes)
 
   * ### Namespace
 
-    {"@xmlns":_NamespaceURI_,..._UnOrderedNodes_}
+    {"**@xmlns**":_NamespaceURI_,..._UnOrderedNodes_}
 
-    {["@xmlns:"+_prefix_]:_NamespaceURI_,..._UnOrderedNodes_}
+    {"**@xmlns:**_prefix_":_NamespaceURI_,..._UnOrderedNodes_}
 
   * ### Attribute
 
-    {["@"+_attribute\_name_]:_attribute\_value_,..._UnOrderedNodes_}
+    {"**@**_attribute\_name_":_attribute\_value_,..._UnOrderedNodes_}
 
-    {["@"+_prefix_+':'+_attribute\_name_]:_attribute\_value_,...UnOrderedNodes}
+    {"**@**_prefix_**:**_attribute\_name_":_attribute\_value_,...UnOrderedNodes}
