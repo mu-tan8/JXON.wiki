@@ -60,6 +60,8 @@
 
    [JXONObject Notation](https://github.com/mu-tan8/JXON/wiki/JXONObject-Notation)
 
+   [JXON 2.x Notation](https://github.com/mu-tan8/JXON/wiki/JXON-2.x-Notation)
+
 ### JXON.jsのクラスとメソッド(JXON.js Class & Method)
 
    [JXON 1.x Class & Method](https://github.com/mu-tan8/JXON/wiki/JXON-1.x-Class-Method)
