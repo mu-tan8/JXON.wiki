@@ -20,11 +20,15 @@ DOMオブジェクトにおいてノードは大きく二つに分けられる�
 
     &lt;!DOCTYPE _element\_name_ PUBLIC "_PublicIdentifier_" SYSTEM "_SystemIdentifier_" &gt;
 
+    {"**!doctype**":{"**publicID**":"","**systemID**":""}}
+
+    &lt;!DOCTYPE _element\_name_ &gt;
+
   * ### 要素ノード（必須） Element Node [Required]
 
     要素ノードの構造を示すオブジェクト。
 
-    文書によりルールが異なるが、同名の要素が複数する場合もある（循環参照ではない）。
+    文書によりルールが異なるが、同名の要素が複数存在する場合もある（循環参照ではない）。
 
     JXONオブジェクトの最上部では必ず１つ必要となるオブジェクト。
 
