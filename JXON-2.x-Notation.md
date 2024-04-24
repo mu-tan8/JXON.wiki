@@ -10,15 +10,15 @@ DOMオブジェクトにおいてノードは大きく二つに分けられる�
 
 * ## 条件付きノード(OrderedNodes)
 
-  * ### DocumentTypeDeclaration
+  * ### DocumentTypeDeclaration [Optional]
 
-    {"**!doctype**":{"**publicID**":"","**systemID**":""}}
+    {"**!doctype**":{"**publicID**":"_PublicIdentifier_","**systemID**":"_SystemIdentifier_"}}
 
-  * ### Element
+  * ### Element [Required]
 
     {"_element\_name_":[..._OrderedNodes_],..._UnOrderedNodes_}
 
-* ## 順序付きノード(OrderedNodes)
+* ## 順序付きノード(OrderedNodes) [Optional]
 
   * ### Processing Instruction
 
@@ -36,7 +36,7 @@ DOMオブジェクトにおいてノードは大きく二つに分けられる�
 
     {"**#comment**":_comment\_value_}
 
-* ## 順序無しノード(UnOrderedNodes)
+* ## 順序無しノード(UnOrderedNodes) [Optional]
 
   * ### Namespace
 
