@@ -151,21 +151,32 @@
 
           JXONオブジェクトのPromise。変換に成功するとdoneイベントが発生してJXONオブジェクトが取得できるようになる
 
-     `
+         `
 
-         const jxon = new JXON();
+             // Promiseベース
 
-         jxon.ondone = (e)=>{console.log(e.detail.result)}; // doneイベントが発生するとJXONObjectがコンソールに表示される
+             const jxon = new JXON();
 
-         jxon.onfail = (e)=>{console.warn(e.detail.message)}; // failイベントが発生するとErrorがコンソールに表示される
+             jxon.build(document) // HTMLオブジェクトをJXONObjectに変換する。
 
-         jxon.build(document) // HTMLオブジェクトをJXONObjectに変換する。
+                 .then((w)=>console.log(w)) // 成功するとJXONObjectがコンソールに表示される
 
-             .then((w)=>console.log(w)) // ondoneと同じ結果になる
+                 .catch((w)=>console.warn(w)); // 失敗するとErrorがコンソールに表示される
 
-             .catch((w)=>console.warn(w)); // onfailと同じ結果になる
+          `
+          `
 
-     `
+             // Eventベース
+
+             const jxon = new JXON();
+
+             jxon.ondone = (e)=>{console.log(e.detail.result)}; // 成功するとdoneイベントが発生する
+
+             jxon.onfail = (e)=>{console.warn(e.detail.message)}; // 失敗するとfailイベントが発生する
+
+             jxon.build(document); // HTMLオブジェクトをJXONObjectに変換する。
+
+          `
 
    * async **unbuild(_opt_)** Method
 
