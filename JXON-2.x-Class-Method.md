@@ -195,6 +195,7 @@
           JXONオブジェクトのPromise。変換に成功するとdoneイベントが発生してHTMLオブジェクト , XMLオブジェクトが取得できるようになる
 
      `
+         // Promise
 
          let o = JSON.parse(`[
 
@@ -220,10 +221,6 @@
 
          const jxon = new JXON();
 
-         jxon.ondone = (e)=>{console.log(e.detail.result)}; // doneイベントが発生する度に結果がコンソールに表示される
-
-         jxon.onfail = (e)=>{console.warn(e.detail.message)}; // failイベントが発生する度にErrorがコンソールに表示される
-
          jxon.build(o) // ObjectをJXONObjectに変換する。
 
              .then((w)=>console.log(w)) // 成功時にはJXONObjectがコンソールに表示される
@@ -243,7 +240,70 @@
              .catch((w)=>console.warn(...w)); //失敗したならErrorがコンソールに表示される
 
      `
+     `
+         // Event
 
+         let o = JSON.parse(`[
+
+            {"!doctype":{"publicID":"","systemID":""}},
+
+            {"html":[
+
+               {"body":[
+
+                   {"#text":"\\n"},
+
+                   {"script":[
+
+                       {"#text":"//<!--\\nwindow.onload = (e)=>{\\n\\tconsole.log(\\"test code.\\\\n\\");\\n};\\n//-->"}
+
+                   ],"@type":"text/javascript"}
+
+               ]}
+
+            ],"@xmlns":"http://www.w3.org/1999/xhtml"}
+
+         ]`); // JSON文字列をObjectに変換
+
+         const jxon = new JXON();
+
+         jxon.ondone = (e)=>{
+
+             switch(e.detail.resultType){
+
+                 case 0 : // JXONObject (buildメソッド成功時)
+
+                      console.log(e.detail.result); // JXONObjectをコンソールに表示させる
+
+                      jxon.unbuild();jxon.unbuild(true); // XMLオブジェクトの生成とHTMLオブジェクトの生成を同時に行う
+
+                      break;
+
+                 case 2 : // XML (unbuild()メソッド成功時)
+
+                      console.log(new XMLSerializer().serializeToString(e.detail.result)); // XML文字列をコンソールに表示させる
+
+                      break;
+
+                 case 3 : // HTML (unbuild(true)メソッド成功時)
+
+                      console.log(e.detail.result.documentElement.outerHTML); // HTML文字列をコンソールに表示させる
+
+                      break;
+
+             }
+
+         }; // doneイベントが発生する度に実行される
+
+         jxon.onfail = (e)=>{
+
+             console.warn(e.detail.message); // failイベントが発生する度にErrorがコンソールに表示される
+
+         };
+
+         jxon.build(o) // ObjectをJXONObjectに変換する。
+
+     `
 
    * async **stringify()** Method
 
